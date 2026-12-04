@@ -10,113 +10,116 @@
 <meta property="og:image" content="banniere.jpg">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root { --jaune: #ffd23f; --encre: #141414; --ciel1: #3f86e0; --ciel2: #f6e2bc; --carte: #fffaf0; --vip: #9b59d0; --vert: #2fbf71; --rouge: #e63946; --discord: #5865f2; }
+  :root { --fond: #faf7f1; --encre: #16161a; --gris: #6b6b72; --ligne: #e7e1d6; --jaune: #ffd23f; --vip: #7c4dcc; --discord: #5865f2; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: Montserrat, "Segoe UI", Arial, sans-serif; color: var(--encre); background: linear-gradient(180deg, var(--ciel1) 0%, #8fbdf0 30%, var(--ciel2) 100%) fixed; min-height: 100vh; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
-  nav { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
-  nav img { width: 50px; height: 50px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
-  nav b { font-weight: 900; font-size: 20px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); flex: 1; }
-  nav a.cta { text-decoration: none; font-weight: 900; color: var(--encre); background: var(--jaune); border: 3px solid var(--encre); border-radius: 14px; padding: 9px 16px; box-shadow: 0 4px 0 var(--encre); }
-  .titre { font-weight: 900; color: var(--jaune); -webkit-text-stroke: 2px var(--encre); paint-order: stroke fill; text-shadow: 0 5px 0 var(--encre); line-height: 1.05; }
-  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; align-items: center; padding: 18px 0 26px; }
-  .badge { display: inline-block; background: #fff; border: 3px solid var(--encre); border-radius: 999px; padding: 6px 14px; font-weight: 900; font-size: 14px; box-shadow: 0 3px 0 var(--encre); }
-  .hero h1 { font-size: clamp(34px, 5.6vw, 60px); margin: 14px 0; }
-  .hero p { font-size: clamp(16px, 2.2vw, 20px); font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); margin: 0 0 18px; }
-  .boutons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 900; font-size: 18px; padding: 14px 22px; border-radius: 16px; border: 3px solid var(--encre); box-shadow: 0 5px 0 var(--encre); color: var(--encre); background: var(--jaune); cursor: pointer; }
+  body { margin: 0; font-family: Montserrat, "Segoe UI", Arial, sans-serif; color: var(--encre); background: var(--fond); line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  nav { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+  nav img { width: 40px; height: 40px; border-radius: 50%; }
+  nav b { font-weight: 900; font-size: 18px; flex: 1; white-space: nowrap; }
+  nav .lien { font-weight: 700; font-size: 14px; text-decoration: none; color: var(--gris); cursor: pointer; background: none; border: 0; font-family: inherit; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-family: inherit; font-weight: 800; font-size: 16px; padding: 13px 22px; border-radius: 12px; border: 0; color: var(--encre); background: var(--jaune); cursor: pointer; transition: transform .1s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.petit { font-size: 14px; padding: 9px 14px; }
+  .btn.noir { background: var(--encre); color: #fff; }
   .btn.vip { background: var(--vip); color: #fff; }
   .btn.discord { background: var(--discord); color: #fff; }
-  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--encre); }
-  .vitrine { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .vitrine img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 18px; border: 4px solid #fff; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
-  .vitrine img:nth-child(1) { transform: rotate(-2deg); } .vitrine img:nth-child(2) { transform: rotate(2deg) translateY(18px); }
-  .alerte { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; background: #fff; border: 4px solid var(--encre); border-radius: 22px; box-shadow: 0 7px 0 var(--encre); padding: 18px 22px; margin: 6px 0 30px; }
-  .alerte .ico { font-size: 44px; }
-  .alerte h2 { margin: 0 0 6px; font-size: 21px; font-weight: 900; }
-  .alerte p { margin: 0; font-weight: 600; line-height: 1.5; }
-  .carte { background: var(--carte); border: 4px solid var(--encre); border-radius: 26px; box-shadow: 0 8px 0 var(--encre); padding: 26px; margin: 0 0 30px; }
-  .carte > h2 { margin: 0 0 18px; font-size: 27px; font-weight: 900; }
-  .etapes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .etape { background: #fff; border: 3px solid var(--encre); border-radius: 18px; padding: 14px 10px; text-align: center; font-weight: 800; font-size: 14px; }
-  .etape .n { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--jaune); border: 3px solid var(--encre); font-weight: 900; margin-bottom: 8px; }
-  .formules { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .formule { position: relative; background: #fff; border: 4px solid var(--encre); border-radius: 24px; box-shadow: 0 8px 0 var(--encre); padding: 26px 22px 22px; display: flex; flex-direction: column; }
-  .formule.vip { background: linear-gradient(180deg, #f6ecff, #fff 40%); border-color: #4a1f73; box-shadow: 0 8px 0 #4a1f73; }
-  .formule .ruban { position: absolute; top: -16px; right: 18px; background: var(--vip); color: #fff; font-weight: 900; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 3px solid #4a1f73; }
-  .formule h3 { margin: 0; font-size: 24px; font-weight: 900; }
-  .formule .grade { font-weight: 800; font-size: 14px; margin: 4px 0 10px; }
-  .formule .prix { font-size: 64px; margin: 4px 0 12px; }
-  .formule.vip .prix { color: #e9d4ff; -webkit-text-stroke-color: #2a0f45; text-shadow: 0 5px 0 #2a0f45; }
-  .formule ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 9px; flex: 1; }
-  .formule li { font-weight: 600; display: flex; gap: 10px; }
-  .formule li span { flex: none; }
-  .formule li.plus { font-weight: 800; color: #4a1f73; }
-  .paypal-zone { min-height: 50px; }
-  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; background: #fff3c4; border: 2px dashed var(--encre); border-radius: 14px; padding: 12px; margin: 22px auto 0; max-width: 720px; cursor: pointer; }
-  .consent input { width: 22px; height: 22px; flex: none; margin-top: 1px; }
-  .upgrade { margin-top: 22px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; background: #fff; border: 3px dashed var(--vip); border-radius: 18px; padding: 16px 18px; }
-  .upgrade b { font-weight: 900; }
-  .attente { font-weight: 800; background: #ffe1e1; border: 2px solid var(--rouge); border-radius: 12px; padding: 10px; text-align: center; font-size: 14px; }
-  .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .grade-carte { background: #fff; border: 3px solid var(--encre); border-radius: 16px; padding: 14px; font-weight: 600; font-size: 14px; }
-  .grade-carte b { display: block; font-size: 17px; font-weight: 900; margin-bottom: 4px; }
-  .faq details { border-top: 2px solid #e8dcc2; padding: 12px 0; }
-  .faq summary { font-weight: 800; cursor: pointer; font-size: 17px; }
-  .faq p { margin: 10px 0 0; font-weight: 600; line-height: 1.55; }
-  #merci { display: none; text-align: center; }
-  #merci .ok { font-size: 70px; }
-  #merci h1 { font-size: clamp(32px, 6vw, 54px); margin: 6px 0 14px; }
-  .commande { display: inline-block; font-family: Consolas, monospace; font-size: 18px; background: #fff; border: 3px solid var(--encre); border-radius: 12px; padding: 8px 14px; margin: 6px 0 18px; user-select: all; }
-  .instructions { text-align: left; max-width: 580px; margin: 18px auto 0; font-weight: 600; line-height: 1.6; }
-  footer { text-align: center; color: #3a2f1e; font-weight: 600; font-size: 13px; padding: 10px 0 40px; }
-  footer details { max-width: 680px; margin: 8px auto 0; text-align: left; }
-  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
-  .chiffre { background: #fff; border: 3px solid var(--encre); border-radius: 18px; padding: 14px; text-align: center; font-weight: 700; font-size: 14px; box-shadow: 0 4px 0 var(--encre); }
-  .chiffre b { display: block; font-size: 32px; font-weight: 900; color: var(--jaune); -webkit-text-stroke: 1.5px var(--encre); paint-order: stroke fill; text-shadow: 0 3px 0 var(--encre); margin-bottom: 4px; }
-  .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .video { background: #fff; border: 3px solid var(--encre); border-radius: 20px; padding: 14px; text-align: center; }
-  .video-titre { font-weight: 900; font-size: 18px; }
-  .stats { font-weight: 800; font-size: 15px; margin: 4px 0 6px; }
-  .video .tiktok-embed { margin: 0 auto !important; min-width: 0 !important; max-width: 340px !important; }
-  .note { font-size: 12px; font-weight: 600; text-align: center; margin: 12px 0 18px; opacity: .7; }
-  .reseaux-titre { margin: 0 0 12px; font-size: 21px; font-weight: 900; }
-  .reseaux { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .reseaux a { text-decoration: none; color: var(--encre); background: #fff; border: 3px solid var(--encre); border-radius: 16px; padding: 12px 10px; font-weight: 900; font-size: 14px; text-align: center; box-shadow: 0 4px 0 var(--encre); }
-  .reseaux a span { display: block; font-weight: 600; font-size: 12px; margin-top: 3px; }
-  .reseaux a:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--encre); }
-  @media (max-width: 820px) { .chiffres { grid-template-columns: 1fr 1fr; } .videos { grid-template-columns: 1fr; } .reseaux { grid-template-columns: 1fr 1fr; } }
-  .methode .etape { text-align: left; font-weight: 600; line-height: 1.45; } .methode .etape .n { display: grid; } .methode .etape b { font-weight: 900; font-size: 15px; }
+  .btn.plein { width: 100%; }
+  section { padding: 46px 0; border-top: 1px solid var(--ligne); }
+  section:first-of-type { border-top: 0; }
+  h1 { font-size: clamp(32px, 5.4vw, 54px); line-height: 1.08; font-weight: 900; margin: 0 0 16px; letter-spacing: -.5px; }
+  h1 mark { background: linear-gradient(transparent 58%, var(--jaune) 58%); color: inherit; }
+  h2 { font-size: 26px; font-weight: 900; margin: 0 0 22px; letter-spacing: -.3px; }
+  h3 { font-size: 18px; font-weight: 800; margin: 30px 0 12px; }
+  .sous { color: var(--gris); font-weight: 600; font-size: 18px; margin: 0 0 22px; }
+  .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items: center; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .vitrine { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vitrine img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 16px; }
+  .info { background: #fff; border: 1px solid var(--ligne); border-left: 4px solid var(--jaune); border-radius: 12px; padding: 16px 18px; font-weight: 600; margin-top: 26px; }
+  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+  .chiffre b { display: block; font-size: 30px; font-weight: 900; }
+  .chiffre { font-size: 14px; font-weight: 600; color: var(--gris); }
+  .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .video { background: #fff; border: 1px solid var(--ligne); border-radius: 16px; padding: 14px; }
+  .video-titre { font-weight: 800; }
+  .stats { font-size: 14px; color: var(--gris); font-weight: 600; margin-bottom: 10px; }
+  .lecteur { position: relative; width: 100%; max-width: 330px; margin: 0 auto; aspect-ratio: 9/16; border-radius: 12px; overflow: hidden; background: #1d1d22 center/cover no-repeat; border: 0; padding: 0; cursor: pointer; display: block; }
+  .lecteur::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--encre); font-size: 28px; display: grid; place-items: center; padding-left: 5px; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+  .lecteur span { position: absolute; left: 0; right: 0; bottom: 14px; color: #fff; font-weight: 700; font-size: 13px; text-align: center; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  .lecteur iframe { width: 100%; height: 100%; border: 0; }
+  .lecteur.joue { cursor: default; } .lecteur.joue::after, .lecteur.joue span { display: none; }
+  .note { font-size: 12px; color: var(--gris); margin: 12px 0 0; }
+  .reseaux { display: flex; flex-wrap: wrap; gap: 8px; }
+  .reseaux a { text-decoration: none; background: #fff; border: 1px solid var(--ligne); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .reseaux a small { color: var(--gris); font-weight: 600; }
+  ol.liste { list-style: none; counter-reset: n; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.liste li { counter-increment: n; display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-weight: 500; }
+  ol.liste li::before { content: counter(n); width: 34px; height: 34px; border-radius: 50%; background: var(--jaune); display: grid; place-items: center; font-weight: 900; }
+  ol.liste b { font-weight: 800; }
   .script-zone { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: start; }
-  .script-regles { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-weight: 600; line-height: 1.45; }
-  .script-exemple { background: #1c1c24; color: #f4f1ea; border: 3px solid var(--encre); border-radius: 18px; padding: 16px 18px; box-shadow: 0 5px 0 var(--encre); }
-  .script-exemple p { margin: 8px 0 0; font-weight: 600; font-style: italic; line-height: 1.6; }
-  .script-tag { display: inline-block; background: var(--jaune); color: var(--encre); font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
-  @media (max-width: 820px) { .script-zone { grid-template-columns: 1fr; } }
-  nav b { white-space: nowrap; }
-  @media (max-width: 480px) { nav b { font-size: 16px; } nav img { width: 40px; height: 40px; } nav a.cta { font-size: 13px; padding: 7px 10px; } }
-  @media (max-width: 820px) { .hero, .formules { grid-template-columns: 1fr; } .etapes { grid-template-columns: 1fr 1fr; } .grades { grid-template-columns: 1fr 1fr; } .vitrine { max-width: 420px; } .upgrade { grid-template-columns: 1fr; } }
+  .script-regles { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-weight: 500; }
+  .script-exemple { background: #1c1c22; color: #f2efe8; border-radius: 14px; padding: 16px 18px; }
+  .script-exemple small { color: var(--jaune); font-weight: 800; }
+  .script-exemple p { margin: 8px 0 0; font-style: italic; font-weight: 500; line-height: 1.6; }
+  .formules { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .formule { background: #fff; border: 1px solid var(--ligne); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; }
+  .formule.vip { border: 2px solid var(--vip); }
+  .formule .haut { display: flex; justify-content: space-between; align-items: baseline; }
+  .formule h3 { margin: 0; font-size: 20px; }
+  .prix { font-size: 40px; font-weight: 900; }
+  .grade { font-size: 13px; color: var(--gris); font-weight: 600; margin-bottom: 14px; }
+  .formule ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 8px; flex: 1; font-weight: 500; font-size: 15px; }
+  .formule li::before { content: "✓"; font-weight: 900; margin-right: 8px; color: var(--vip); }
+  .avant-paiement { background: #fff; border: 1px solid var(--ligne); border-radius: 14px; padding: 16px 18px; margin-top: 18px; display: grid; gap: 12px; }
+  .avant-paiement label { font-weight: 700; font-size: 14px; }
+  .champ { width: 100%; font-family: inherit; font-size: 16px; padding: 11px 13px; border: 1px solid #cfc7b8; border-radius: 10px; margin-top: 6px; background: #fff; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; font-weight: 600; color: #3b3b40; cursor: pointer; }
+  .consent input { width: 20px; height: 20px; flex: none; margin: 0; }
+  .upgrade { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--gris); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .aide-pp { font-size: 12px; color: var(--gris); font-weight: 600; text-align: center; margin-top: 8px; }
+  .grades { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .grades span { background: #fff; border: 1px solid var(--ligne); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+  .faq details { border-top: 1px solid var(--ligne); padding: 14px 0; }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq p { margin: 8px 0 0; color: #3b3b40; font-weight: 500; }
+  .page { display: none; padding: 30px 0 50px; max-width: 620px; margin: 0 auto; }
+  .page .grand { font-size: 54px; }
+  .page ol { padding-left: 20px; display: grid; gap: 8px; font-weight: 500; }
+  .encart { background: #fff; border: 1px solid var(--ligne); border-radius: 14px; padding: 18px; margin: 18px 0; }
+  .erreur { color: #c0392b; font-weight: 700; font-size: 14px; min-height: 20px; }
+  footer { border-top: 1px solid var(--ligne); color: var(--gris); font-size: 13px; font-weight: 600; padding: 24px 0 40px; text-align: center; }
+  footer details { max-width: 640px; margin: 10px auto 0; text-align: left; }
+  @media (max-width: 820px) {
+    .hero, .formules, .videos, .script-zone { grid-template-columns: 1fr; }
+    .chiffres { grid-template-columns: 1fr 1fr; }
+    .vitrine { max-width: 380px; }
+    nav .cache-mobile { display: none; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav><img src="logo.jpg" alt="Le Petit Monde"><b>Le Petit Monde 🌍</b><a class="cta" href="#formules">Voir les formules</a></nav>
+  <nav>
+    <img src="logo.jpg" alt="Le Petit Monde"><b>Le Petit Monde 🌍</b>
+    <button class="lien" onclick="ouvrirConnexion()">🔑 Mon accès</button>
+    <a class="btn petit noir cache-mobile" href="#formules" onclick="retourVente()">Les formules</a>
+  </nav>
 
   <main id="vente">
-    <!-- 1. CE QUE C'EST -->
     <section class="hero">
       <div>
-        <span class="badge">🎓 Ma formation</span>
-        <h1 class="titre">Crée des vidéos TikTok animées comme moi, avec Claude</h1>
-        <p>Histoires qui accrochent, voix de narrateur, personnages, montage dynamique : je te montre exactement comment je fais mes vidéos, étape par étape.</p>
-        <div class="badge" style="margin:0 0 16px;background:#fff3c4">⚠️ Nécessite ton propre abonnement Claude Pro (~20 €/mois)</div>
+        <h1>Crée des vidéos TikTok animées <mark>comme moi</mark>, avec Claude</h1>
+        <p class="sous">Histoire, voix, personnages, montage dynamique. Je te montre exactement comment je fais, étape par étape.</p>
         <div class="boutons">
-          <a class="btn" href="#formules">🎬 Découverte – 5 €</a>
-          <a class="btn vip" href="#formules">⭐ Accompagnement – 10 €</a>
+          <a class="btn" href="#formules">🎬 Découverte · 5 €</a>
+          <a class="btn vip" href="#formules">⭐ Accompagnement · 10 €</a>
         </div>
+        <div class="info">⚠️ Il te faut ton propre abonnement <b>Claude Pro</b> (environ 20&nbsp;€/mois, payé à Anthropic, modèle <b>Claude Opus 5.5</b>). Chacun utilise son propre compte. Pour la voix, je recommande <b>ElevenLabs</b>.</div>
       </div>
       <div class="vitrine">
         <img src="ex-enfant.jpg" alt="Extrait d'une de mes vidéos">
@@ -124,179 +127,165 @@
       </div>
     </section>
 
-    <!-- 2. INFO IMPORTANTE, TOUT EN HAUT -->
-    <section class="alerte">
-      <div class="ico">⚠️</div>
-      <div>
-        <h2>Important : il te faut Claude Pro</h2>
-        <p>Les deux formules nécessitent ton <b>propre abonnement Claude Pro</b> (environ <b>20 € par mois</b>, payé directement à Anthropic sur claude.ai, indépendant de mes tarifs). On travaille avec le modèle <b>Claude Opus 5.5</b>. Chaque participant utilise <b>son propre compte</b> avec sa propre adresse e-mail : je ne fournis aucun compte partagé.<br>Pour la voix, je recommande <b>ElevenLabs</b> (narrateur homme ou femme).</p>
-      </div>
-    </section>
-
-    <!-- 2 bis. PREUVES : RÉSULTATS ET RÉSEAUX -->
-    <section class="carte" id="resultats">
+    <section id="resultats">
       <h2>📈 Mes résultats</h2>
       <div class="chiffres">
         <div class="chiffre"><b>310,8K</b>vues sur ma meilleure vidéo</div>
-        <div class="chiffre"><b>+30K</b>abonnés sur mes 2 chaînes TikTok</div>
-        <div class="chiffre"><b>&lt; 7 jours</b>pour passer les 10K abonnés sur chaque chaîne</div>
-        <div class="chiffre"><b>2 300+</b>commentaires sur mes 2 meilleures vidéos</div>
+        <div class="chiffre"><b>+30K</b>abonnés sur mes 2 chaînes</div>
+        <div class="chiffre"><b>&lt; 7 jours</b>pour passer les 10K abonnés</div>
+        <div class="chiffre"><b>2 300+</b>commentaires sur 2 vidéos</div>
       </div>
       <div class="videos">
         <div class="video">
-          <div class="video-titre">🏆 Paumé-les-Bains – Jour 1</div>
-          <div class="stats">👁️ 310,8K vues · ❤️ 22,1K · 💬 1 231</div>
-          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@lepetitmonde.off/video/7705772863445306656" data-video-id="7705772863445306656"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@lepetitmonde.off/video/7705772863445306656">▶️ Voir la vidéo sur TikTok</a></section></blockquote>
+          <div class="video-titre">🏆 Paumé-les-Bains · Jour 1</div>
+          <div class="stats">310,8K vues · 22,1K likes · 1 231 commentaires</div>
+          <button class="lecteur" data-id="7705772863445306656" data-compte="lepetitmonde.off" aria-label="Lancer la vidéo"><span>Clique pour lancer</span></button>
         </div>
         <div class="video">
-          <div class="video-titre">🥈 Galèreland – Jour 1</div>
-          <div class="stats">👁️ 158,6K vues · ❤️ 11,4K · 💬 1 135</div>
-          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@galerland/video/7705747906350861601" data-video-id="7705747906350861601"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@galerland/video/7705747906350861601">▶️ Voir la vidéo sur TikTok</a></section></blockquote>
+          <div class="video-titre">🥈 Galèreland · Jour 1</div>
+          <div class="stats">158,6K vues · 11,4K likes · 1 135 commentaires</div>
+          <button class="lecteur" data-id="7705747906350861601" data-compte="galerland" aria-label="Lancer la vidéo"><span>Clique pour lancer</span></button>
         </div>
       </div>
       <p class="note">Chiffres relevés sur TikTok le 4 décembre 2026.</p>
-      <h3 class="reseaux-titre">🔗 Retrouve-moi partout</h3>
+      <h3>Retrouve-moi partout</h3>
       <div class="reseaux">
-        <a href="https://www.tiktok.com/@lepetitmonde.off" target="_blank" rel="noopener">🎵 TikTok · Le Petit Monde<span>@lepetitmonde.off · 18,8K</span></a>
-        <a href="https://www.tiktok.com/@galerland" target="_blank" rel="noopener">🎢 TikTok · Galèreland<span>@galerland · 11,6K</span></a>
-        <a href="https://www.instagram.com/le.petitmonde_off/" target="_blank" rel="noopener">📸 Instagram<span>@le.petitmonde_off</span></a>
-        <a href="https://www.youtube.com/channel/UCFKZnY9y4GjnrJUW1eksUTg" target="_blank" rel="noopener">▶️ YouTube<span>Le Petit Monde</span></a>
-        <a href="https://discord.gg/QXp54UBv8z" target="_blank" rel="noopener">💬 Discord<span>Le serveur de la formation</span></a>
+        <a href="https://www.tiktok.com/@lepetitmonde.off" target="_blank" rel="noopener">🎵 Le Petit Monde <small>18,8K</small></a>
+        <a href="https://www.tiktok.com/@galerland" target="_blank" rel="noopener">🎢 Galèreland <small>11,6K</small></a>
+        <a href="https://www.instagram.com/le.petitmonde_off/" target="_blank" rel="noopener">📸 Instagram</a>
+        <a href="https://www.youtube.com/channel/UCFKZnY9y4GjnrJUW1eksUTg" target="_blank" rel="noopener">▶️ YouTube</a>
+        <a href="https://discord.gg/QXp54UBv8z" target="_blank" rel="noopener">💬 Discord</a>
       </div>
     </section>
 
-    <!-- 2 ter. LA MÉTHODE EN CLAIR -->
-    <section class="carte" id="methode">
-      <h2>🧭 Comment on crée une vidéo, concrètement</h2>
-      <div class="etapes methode">
-        <div class="etape"><div class="n">1</div><br><b>Trouve ton histoire</b><br>Pas d'idée ? Demande à ChatGPT de t'en inventer une, en lui donnant tes envies (genre, ambiance, personnages…). Il te prépare ensuite un prompt prêt pour Claude.</div>
-        <div class="etape"><div class="n">2</div><br><b>Claude apprend le style</b><br>Tu envoies à Claude des vidéos d'exemple avec mon <b>prompt n°1</b> : il analyse leur style en profondeur (accroche, rythme, montage, personnages…).</div>
-        <div class="etape"><div class="n">3</div><br><b>Claude crée ta vidéo</b><br>Avec mon <b>prompt n°2</b>, tu lui donnes ton histoire : il écrit le script, propose les scènes et te donne les étapes à suivre.</div>
-        <div class="etape"><div class="n">4</div><br><b>La voix</b><br>Tu colles le texte de narration dans ElevenLabs et tu choisis une voix d'homme ou de femme.</div>
-        <div class="etape"><div class="n">5</div><br><b>Montage et publication</b><br>Scènes en vertical 9:16, voix, sous-titres… et c'est prêt pour TikTok et Reels.</div>
-      </div>
-      <h3 class="reseaux-titre" style="margin-top:24px">📝 Le type de script que Claude écrit pour toi</h3>
+    <section id="methode">
+      <h2>🧭 La méthode, concrètement</h2>
+      <ol class="liste">
+        <li><div><b>Trouve ton histoire.</b> Pas d'idée&nbsp;? Demande à ChatGPT d'en inventer une selon tes envies. Il te prépare ensuite un prompt prêt pour Claude.</div></li>
+        <li><div><b>Claude apprend le style.</b> Tu lui envoies des vidéos d'exemple avec mon prompt n°1. Il analyse l'accroche, le rythme, le montage et les personnages.</div></li>
+        <li><div><b>Claude crée ta vidéo.</b> Avec mon prompt n°2, tu lui donnes ton histoire. Il écrit le script, crée les scènes et te guide.</div></li>
+        <li><div><b>La voix.</b> Tu colles le texte dans ElevenLabs et tu choisis un narrateur, homme ou femme.</div></li>
+        <li><div><b>Montage et publication.</b> Vertical 9:16, voix, sous-titres. C'est prêt pour TikTok et Reels.</div></li>
+      </ol>
+      <h3>📝 Le type de script que Claude écrit</h3>
       <div class="script-zone">
         <ul class="script-regles">
-          <li><b>Durée :</b> entre 1 min et 1 min 05, en français.</li>
-          <li><b>Narration :</b> un narrateur qui raconte à la première personne (« Moi, c'est Elio… »), voix d'homme ou de femme.</li>
-          <li><b>Accroche :</b> la toute première phrase pose une règle ou une situation qui intrigue (« Dans cette ville… »).</li>
-          <li><b>Structure :</b> la règle → le monde autour → le héros → le problème → le rebondissement → une chute qui surprend.</li>
-          <li><b>Rythme :</b> phrases courtes, émotions et suspense, une nouvelle info toutes les 2 à 3 secondes.</li>
-          <li><b>Livré avec :</b> la liste des scènes à générer en vertical 9:16 et le texte prêt à coller dans ElevenLabs.</li>
+          <li><b>Durée</b> · entre 1 min et 1 min 05, en français.</li>
+          <li><b>Narration</b> · un narrateur à la première personne («&nbsp;Moi, c'est Elio…&nbsp;»).</li>
+          <li><b>Accroche</b> · la première phrase pose une règle qui intrigue («&nbsp;Dans cette ville…&nbsp;»).</li>
+          <li><b>Structure</b> · la règle → le monde → le héros → le problème → le rebondissement → une chute qui surprend.</li>
+          <li><b>Rythme</b> · phrases courtes, une nouvelle info toutes les 2 à 3 secondes.</li>
+          <li><b>Livré avec</b> · la liste des scènes et le texte prêt pour ElevenLabs.</li>
         </ul>
         <div class="script-exemple">
-          <div class="script-tag">Exemple : le début d'un de mes scripts</div>
-          <p>« Dans cette ville, chaque matin, la maîtresse compte les enfants.<br>Et chaque matin… il y en a un de trop.<br>Il est toujours au dernier rang. Gris. La capuche baissée.<br>Personne ne l'a jamais vu arriver.<br>Sur le mur de l'école, il y a trois règles… »</p>
+          <small>EXEMPLE · le début d'un de mes scripts</small>
+          <p>«&nbsp;Dans cette ville, chaque matin, la maîtresse compte les enfants.<br>Et chaque matin… il y en a un de trop.<br>Il est toujours au dernier rang. Gris. La capuche baissée.<br>Personne ne l'a jamais vu arriver.<br>Sur le mur de l'école, il y a trois règles…&nbsp;»</p>
         </div>
       </div>
-      <p class="note" style="margin-bottom:0">Les prompts exacts et les explications détaillées sont dans le salon 📚・ressources du Discord, après validation de ton paiement.</p>
+      <p class="note">Les prompts exacts sont dans le salon 📚・ressources du Discord, après validation de ton paiement.</p>
     </section>
 
-    <!-- 3. FORMULES -->
-    <section class="carte" id="formules">
+    <section id="formules">
       <h2>💳 Choisis ta formule</h2>
       <div class="formules">
         <div class="formule">
-          <h3>🎬 Découverte</h3>
-          <div class="grade">Grade Discord : 🎬 Créateur</div>
-          <div class="titre prix">5 €</div>
+          <div class="haut"><h3>🎬 Découverte</h3><div class="prix">5 €</div></div>
+          <div class="grade">Grade Discord 🎬 Créateur</div>
           <ul>
-            <li><span>📖</span>Les explications détaillées de mon processus</li>
-            <li><span>🧭</span>Les étapes à suivre sur Claude</li>
-            <li><span>🔍</span>Le prompt n°1 : analyser mes vidéos et récupérer leur style</li>
-            <li><span>🎥</span>Le prompt n°2 : créer une vidéo à partir de ton histoire</li>
-            <li><span>💬</span>L'accès au serveur Discord : questions et entraide</li>
-            <li><span>🔊</span>Les vocaux du serveur et l'aide en 1-à-1 en cas de vrai blocage</li>
+            <li>Les explications détaillées de mon processus</li>
+            <li>Le prompt n°1 pour récupérer le style de mes vidéos</li>
+            <li>Le prompt n°2 pour créer une vidéo depuis ton histoire</li>
+            <li>Le Discord, l'entraide et les vocaux</li>
+            <li>L'aide en 1-à-1 en cas de vrai blocage</li>
           </ul>
-          <div class="paypal-zone" id="paypal-5"></div>
+          <div id="paypal-5"></div>
         </div>
         <div class="formule vip">
-          <div class="ruban">⭐ Le plus complet</div>
-          <h3>⭐ Accompagnement</h3>
-          <div class="grade">Grade Discord : ⭐ Créateur VIP</div>
-          <div class="titre prix">10 €</div>
+          <div class="haut"><h3>⭐ Accompagnement</h3><div class="prix">10 €</div></div>
+          <div class="grade">Grade Discord ⭐ Créateur VIP · le plus complet</div>
           <ul>
-            <li><span>✅</span>Tout ce qu'il y a dans la formule Découverte</li>
-            <li class="plus"><span>🤝</span>Un accompagnement individuel, je ne te laisse pas seul</li>
-            <li class="plus"><span>💡</span>Des réponses personnalisées à tes questions</li>
-            <li class="plus"><span>🎙️</span>Des explications en messages vocaux et des appels si besoin</li>
-            <li class="plus"><span>🛠️</span>Une aide pas à pas pour tout installer et comprendre</li>
-            <li class="plus"><span>💎</span>Le salon et le vocal VIP réservés</li>
+            <li>Tout ce qu'il y a dans la Découverte</li>
+            <li>Un accompagnement individuel</li>
+            <li>Des réponses personnalisées à tes questions</li>
+            <li>Des messages vocaux et des appels si besoin</li>
+            <li>Le salon et le vocal VIP réservés</li>
           </ul>
-          <div class="paypal-zone" id="paypal-10"></div>
+          <div id="paypal-10"></div>
         </div>
       </div>
-      <label class="consent"><input type="checkbox" id="accord"> J'ai bien compris qu'il me faut mon propre abonnement Claude Pro. J'accepte de recevoir la formation tout de suite après le paiement, et je renonce donc à mon droit de rétractation de 14 jours (contenu numérique).</label>
-      <div class="upgrade">
-        <div><b>Tu as pris la Découverte et tu veux passer VIP ?</b><br>Paie seulement la différence : <b>5 €</b>, puis envoie ta preuve sur le Discord.</div>
-        <div class="paypal-zone" id="paypal-up" style="min-width:260px"></div>
+      <div class="avant-paiement">
+        <label>Ton adresse e-mail (celle de ton compte PayPal)
+          <input class="champ" type="email" id="email" placeholder="toi@exemple.com" autocomplete="email">
+        </label>
+        <label class="consent"><input type="checkbox" id="accord"> J'ai compris qu'il me faut mon propre abonnement Claude Pro. J'accepte de recevoir la formation tout de suite après le paiement et je renonce à mon droit de rétractation de 14 jours (contenu numérique).</label>
       </div>
-      <div id="pas-pret" class="attente" hidden style="margin-top:16px">Le paiement n'est pas encore activé. Reviens très vite ! 🛠️</div>
+      <div class="upgrade"><span>Déjà en Découverte&nbsp;? Passe VIP pour seulement 5&nbsp;€ de plus.</span><span id="paypal-up"></span></div>
     </section>
 
-    <!-- 4. APRÈS LE PAIEMENT -->
-    <section class="carte">
-      <h2>⚡ Comment ça se passe après le paiement</h2>
-      <div class="etapes">
-        <div class="etape"><div class="n">1</div><br>Tu choisis ta formule et tu paies avec PayPal</div>
-        <div class="etape"><div class="n">2</div><br>Tu gardes la capture de ton reçu PayPal</div>
-        <div class="etape"><div class="n">3</div><br>Tu rejoins le Discord : tu es 🏠 Habitant</div>
-        <div class="etape"><div class="n">4</div><br>Tu envoies ta preuve dans 🧾 preuves-de-paiement</div>
-        <div class="etape"><div class="n">5</div><br>Je vérifie et tu deviens 🎬 Créateur ou ⭐ VIP</div>
-      </div>
+    <section>
+      <h2>⚡ Après le paiement</h2>
+      <ol class="liste">
+        <li><div>Tu paies avec PayPal et tu gardes la capture de ton reçu.</div></li>
+        <li><div>Tu rejoins le Discord, où tu arrives avec le grade 🏠&nbsp;Habitant.</div></li>
+        <li><div>Tu envoies ta capture dans le salon 🧾&nbsp;preuves-de-paiement.</div></li>
+        <li><div>Je vérifie, et tu deviens 🎬&nbsp;Créateur ou ⭐&nbsp;Créateur&nbsp;VIP. Tout se débloque.</div></li>
+      </ol>
+      <p class="note">Tu peux revenir à tout moment avec <b>🔑 Mon accès</b>, en haut de la page, et ton adresse e-mail.</p>
+      <div class="grades"><span>🏠 Habitant · à l'arrivée</span><span>🎬 Créateur · Découverte</span><span>⭐ Créateur VIP · Accompagnement</span><span>👑 Chef · moi</span></div>
     </section>
 
-    <!-- 5. LE DISCORD -->
-    <section class="carte">
-      <h2>💬 Le serveur Discord</h2>
-      <div class="grades">
-        <div class="grade-carte"><b>🏠 Habitant</b>Tu viens d'arriver. Tu vois l'accueil et tu envoies ta preuve de paiement.</div>
-        <div class="grade-carte"><b>🎬 Créateur</b>Formule Découverte : ressources, prompts, questions, vocaux et aide 1-à-1.</div>
-        <div class="grade-carte"><b>⭐ Créateur VIP</b>Accompagnement : tout, plus l'aide personnalisée et le vocal VIP.</div>
-        <div class="grade-carte"><b>👑 Chef</b>C'est moi : je réponds, je vérifie les paiements et je t'accompagne.</div>
-      </div>
-    </section>
-
-    <!-- 6. FAQ -->
-    <section class="carte faq">
+    <section class="faq">
       <h2>❓ Questions</h2>
-      <details><summary>Pourquoi faut-il Claude Pro ?</summary><p>Toute la méthode se fait avec Claude, sur ton propre compte. L'abonnement Claude Pro (environ 20 €/mois) est payé directement à Anthropic et n'est pas compris dans mes tarifs. Vérifie le prix exact et les modèles disponibles sur claude.ai.</p></details>
-      <details><summary>Il faut savoir coder ou monter des vidéos ?</summary><p>Non. Tu suis les étapes et tu envoies les prompts à Claude. Si tu bloques, on t'aide sur le Discord, et en vocal si besoin.</p></details>
-      <details><summary>Je peux faire mon propre style ?</summary><p>Oui. Le premier prompt sert à récupérer un style à partir de vidéos, et le second crée une vidéo à partir de n'importe quelle histoire : horreur, humour, émotion, mystère…</p></details>
-      <details><summary>Et la voix ?</summary><p>Je recommande ElevenLabs, qui permet de choisir un narrateur homme ou femme. Je t'explique comment faire.</p></details>
-      <details><summary>Je vais faire des millions de vues ?</summary><p>Je te donne ma méthode, pas une garantie de vues. Le résultat dépend de tes histoires, de ta régularité et de l'algorithme.</p></details>
-      <details><summary>J'ai payé mais je n'ai pas encore mon grade.</summary><p>Envoie ta preuve dans le salon 🧾 preuves-de-paiement, ou écris-moi sur Discord (<b>lemax-tech</b>) ou par e-mail (<a href="mailto:lemax.collab@gmail.com">lemax.collab@gmail.com</a>) avec la capture de ton reçu PayPal.</p></details>
+      <details><summary>Pourquoi faut-il Claude Pro&nbsp;?</summary><p>Toute la méthode se fait avec Claude, sur ton propre compte. L'abonnement (environ 20&nbsp;€/mois) est payé directement à Anthropic et n'est pas compris dans mes tarifs. Vérifie le prix exact sur claude.ai.</p></details>
+      <details><summary>Il faut savoir coder ou monter des vidéos&nbsp;?</summary><p>Non. Tu suis les étapes et tu envoies les prompts à Claude. Si tu bloques, on t'aide sur le Discord.</p></details>
+      <details><summary>Je peux faire mon propre style&nbsp;?</summary><p>Oui. Horreur, humour, émotion, mystère&nbsp;: le prompt n°2 crée une vidéo à partir de n'importe quelle histoire.</p></details>
+      <details><summary>Je vais faire des millions de vues&nbsp;?</summary><p>Je te donne ma méthode, pas une garantie de vues. Le résultat dépend de tes histoires, de ta régularité et de l'algorithme.</p></details>
+      <details><summary>J'ai payé mais je n'ai pas encore mon grade.</summary><p>Envoie ta preuve dans 🧾&nbsp;preuves-de-paiement, ou écris-moi sur Discord (<b>lemax_tech</b>) ou à <a href="mailto:lemax.collab@gmail.com">lemax.collab@gmail.com</a>.</p></details>
     </section>
   </main>
 
-  <!-- APRÈS LE CLIC SUR "PAYER" : instructions pour envoyer la preuve -->
-  <main id="merci" class="carte">
-    <div class="ok">🧾</div>
-    <h1 class="titre">Dernière étape : ta preuve de paiement</h1>
-    <p><b>Tu as choisi : <span id="merci-formule">—</span>.</b><br>Le paiement s'est ouvert dans un nouvel onglet PayPal. Une fois payé :</p>
-    <div><a class="btn discord" id="lien-discord" href="#" target="_blank" rel="noopener">💬 Rejoindre le Discord</a></div>
-    <div class="instructions">
-      <b>Pour débloquer ta formation :</b>
-      <ol>
-        <li>Rejoins le Discord avec le bouton ci-dessus (tu arrives en 🏠 Habitant).</li>
-        <li>Va dans le salon <b>🧾・preuves-de-paiement</b>.</li>
-        <li>Envoie la <b>capture du reçu PayPal</b> (montant, date et ton nom visibles) et indique ta <b>formule</b>.</li>
-        <li>Dès que j'ai vérifié le paiement, tu passes <b id="merci-grade">Créateur</b> et tu accèdes à tout.</li>
-      </ol>
-      Le paiement n'a pas fonctionné ? <a href="#formules" onclick="retourVente()">Revenir aux formules</a>.<br>
-      ⚠️ N'oublie pas : il te faut ton propre abonnement <b>Claude Pro</b>.<br>
-      Un problème ? Écris-moi sur Discord : <b>lemax-tech</b>.
+  <!-- APRÈS LE PAIEMENT / ESPACE ACHETEUR -->
+  <main id="merci" class="page">
+    <div class="grand">🧾</div>
+    <h1 id="merci-titre">Dernière étape&nbsp;: ta preuve de paiement</h1>
+    <p class="sous" id="merci-texte">Le paiement s'est ouvert dans un nouvel onglet PayPal. Une fois payé, suis ces étapes.</p>
+    <div class="encart">
+      <div style="font-size:14px;color:var(--gris);font-weight:600">Ton accès</div>
+      <div><b id="merci-email">—</b> · <span id="merci-formule">—</span></div>
     </div>
+    <a class="btn discord plein" id="lien-discord" href="#" target="_blank" rel="noopener">💬 Rejoindre le Discord</a>
+    <ol style="margin-top:22px">
+      <li>Rejoins le Discord avec le bouton ci-dessus (tu arrives en 🏠&nbsp;Habitant).</li>
+      <li>Va dans le salon <b>🧾・preuves-de-paiement</b>.</li>
+      <li>Envoie la <b>capture du reçu PayPal</b> avec ton <b>adresse e-mail</b> et ta <b>formule</b>.</li>
+      <li>Dès que j'ai vérifié, tu passes <b id="merci-grade">Créateur</b> et tu accèdes à tout.</li>
+    </ol>
+    <p class="note">Pour revenir sur cette page plus tard, clique sur <b>🔑 Mon accès</b> et entre la même adresse e-mail.<br>Un problème&nbsp;? Discord <b>lemax_tech</b> ou <a href="mailto:lemax.collab@gmail.com">lemax.collab@gmail.com</a>.</p>
+    <p style="margin-top:22px"><a href="#" onclick="retourVente();return false">← Revenir au site</a></p>
+  </main>
+
+  <!-- CONNEXION PAR E-MAIL -->
+  <main id="connexion" class="page">
+    <div class="grand">🔑</div>
+    <h1>Mon accès</h1>
+    <p class="sous">Tu as déjà payé&nbsp;? Entre l'adresse e-mail que tu as donnée au moment du paiement.</p>
+    <input class="champ" type="email" id="email-connexion" placeholder="toi@exemple.com" autocomplete="email">
+    <label class="consent" style="margin:12px 0"><span>Ma formule</span>
+      <select class="champ" id="formule-connexion" style="margin:0 0 0 8px;width:auto;padding:6px 10px">
+        <option value="decouverte">🎬 Découverte</option><option value="vip">⭐ Accompagnement</option><option value="upgrade">⬆️ Passage VIP</option>
+      </select></label>
+    <div class="erreur" id="erreur-connexion"></div>
+    <button class="btn noir plein" onclick="seConnecter()">Retrouver mon accès</button>
+    <p class="note">Pas encore payé&nbsp;? <a href="#" onclick="retourVente();return false">Voir les formules</a>.</p>
   </main>
 
   <footer>
-    © Le Petit Monde 🌍 · Contact : Discord <b>lemax-tech</b> · e-mail <a href="mailto:lemax.collab@gmail.com">lemax.collab@gmail.com</a>
+    © Le Petit Monde 🌍 · Discord <b>lemax_tech</b> · <a href="mailto:lemax.collab@gmail.com">lemax.collab@gmail.com</a>
     <details><summary>Mentions légales</summary>
-      <p>Éditeur et vendeur : <span id="editeur">Léon Mortreux</span>. Contact : Discord lemax-tech · lemax.collab@gmail.com.<br>
-      Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, États-Unis.<br>
-      Paiement traité par PayPal. Aucune donnée bancaire ne transite par ce site.<br>
-      Produits : contenu numérique et accompagnement en ligne, livrés sur Discord après vérification du paiement. Prix TTC : Découverte 5 €, Accompagnement 10 €, passage VIP 5 €.<br>
+      <p>Éditeur et vendeur&nbsp;: <span id="editeur">Léon Mortreux</span>. Contact&nbsp;: Discord lemax_tech · lemax.collab@gmail.com.<br>
+      Hébergement&nbsp;: GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, États-Unis.<br>
+      Paiement traité par PayPal. Aucune donnée bancaire ne transite par ce site. L'adresse e-mail saisie reste enregistrée uniquement dans ton navigateur.<br>
+      Produits&nbsp;: contenu numérique et accompagnement en ligne, livrés sur Discord après vérification du paiement. Prix TTC&nbsp;: Découverte 5&nbsp;€, Accompagnement 10&nbsp;€, passage VIP 5&nbsp;€.<br>
       L'abonnement Claude Pro est un service tiers d'Anthropic, non vendu ni inclus ici.</p>
     </details>
   </footer>
@@ -309,33 +298,65 @@ const CONFIG = {
   discordInvite: "https://discord.gg/QXp54UBv8z" // lien d'invitation permanent
 };
 const OFFRES = {
-  decouverte: { montant: "5EUR", label: "💳 Payer 5 € avec PayPal", nom: "Formule Découverte (5 €)", grade: "🎬 Créateur", zone: "paypal-5" },
-  vip:        { montant: "10EUR", label: "💳 Payer 10 € avec PayPal", nom: "Formule Accompagnement (10 €)", grade: "⭐ Créateur VIP", zone: "paypal-10" },
-  upgrade:    { montant: "5EUR", label: "⬆️ Payer +5 € (passage VIP)", nom: "Passage VIP (+5 €)", grade: "⭐ Créateur VIP", zone: "paypal-up" }
+  decouverte: { montant: "5EUR", label: "Payer 5 € avec PayPal", nom: "Formule Découverte (5 €)", grade: "🎬 Créateur", zone: "paypal-5", style: "noir plein" },
+  vip:        { montant: "10EUR", label: "Payer 10 € avec PayPal", nom: "Formule Accompagnement (10 €)", grade: "⭐ Créateur VIP", zone: "paypal-10", style: "vip plein" },
+  upgrade:    { montant: "5EUR", label: "Passer VIP · +5 €", nom: "Passage VIP (+5 €)", grade: "⭐ Créateur VIP", zone: "paypal-up", style: "vip petit" }
 };
 // =======================
 
 const $ = id => document.getElementById(id);
+const emailValide = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 $('lien-discord').href = CONFIG.discordInvite;
 
-function afficherMerci(cle) {
-  const o = OFFRES[cle] || OFFRES.decouverte;
-  $('vente').style.display = 'none'; $('merci').style.display = 'block';
-  $('merci-formule').textContent = o.nom; $('merci-grade').textContent = o.grade;
+function montrer(id) {
+  ['vente', 'merci', 'connexion'].forEach(p => $(p).style.display = p === id ? 'block' : 'none');
   window.scrollTo(0, 0);
 }
-function retourVente() { $('merci').style.display = 'none'; $('vente').style.display = 'block'; }
+function afficherMerci(cle, email, retour) {
+  const o = OFFRES[cle] || OFFRES.decouverte;
+  $('merci-formule').textContent = o.nom; $('merci-grade').textContent = o.grade; $('merci-email').textContent = email;
+  $('merci-titre').innerHTML = retour ? 'Content de te revoir 👋' : 'Dernière étape&nbsp;: ta preuve de paiement';
+  $('merci-texte').textContent = retour ? 'Voici ton accès. Si tu as déjà ton grade sur le Discord, tout t\'attend dans le salon 📚・ressources.' : 'Le paiement s\'est ouvert dans un nouvel onglet PayPal. Une fois payé, suis ces étapes.';
+  montrer('merci');
+}
+function retourVente() { $('vente').style.display = 'block'; $('merci').style.display = 'none'; $('connexion').style.display = 'none'; }
+function ouvrirConnexion() {
+  const s = JSON.parse(localStorage.getItem('lpm-acces') || 'null');
+  if (s) { $('email-connexion').value = s.email; $('formule-connexion').value = s.cle; }
+  $('erreur-connexion').textContent = ''; montrer('connexion');
+}
+function seConnecter() {
+  const email = $('email-connexion').value.trim().toLowerCase();
+  if (!emailValide(email)) { $('erreur-connexion').textContent = 'Entre une adresse e-mail valide.'; return; }
+  const cle = $('formule-connexion').value;
+  localStorage.setItem('lpm-acces', JSON.stringify({ email, cle }));
+  afficherMerci(cle, email, true);
+}
 
 Object.entries(OFFRES).forEach(([cle, o]) => {
   const zone = $(o.zone);
-  zone.innerHTML = `<a class="btn ${cle === 'decouverte' ? '' : 'vip'}" style="width:100%;justify-content:center" href="${CONFIG.paypalMe}/${o.montant}" target="_blank" rel="noopener">${o.label}</a>
-    <div style="font-size:12px;font-weight:700;text-align:center;margin-top:8px">Sur PayPal, choisis <u>« Biens et services »</u>.</div>`;
+  zone.innerHTML = `<a class="btn ${o.style}" href="${CONFIG.paypalMe}/${o.montant}" target="_blank" rel="noopener">${o.label}</a>` +
+    (cle === 'upgrade' ? '' : '<div class="aide-pp">Sur PayPal, choisis « Biens et services ».</div>');
   zone.querySelector('a').addEventListener('click', e => {
+    const email = $('email').value.trim().toLowerCase();
+    if (!emailValide(email)) { e.preventDefault(); alert('Entre d\'abord ton adresse e-mail, juste sous les formules.'); $('email').focus(); return; }
     if (!$('accord').checked) { e.preventDefault(); alert('Coche d\'abord la case juste sous les formules (Claude Pro et rétractation).'); $('accord').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    setTimeout(() => afficherMerci(cle), 300);
+    localStorage.setItem('lpm-acces', JSON.stringify({ email, cle }));
+    setTimeout(() => afficherMerci(cle, email, false), 300);
+  });
+});
+
+// Vidéos : rien ne se lance tant qu'on ne clique pas
+document.querySelectorAll('.lecteur').forEach(l => {
+  const url = `https://www.tiktok.com/@${l.dataset.compte}/video/${l.dataset.id}`;
+  fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(url)).then(r => r.json())
+    .then(d => { if (d.thumbnail_url && !l.classList.contains('joue')) l.style.backgroundImage = `url("${d.thumbnail_url}")`; }).catch(() => {});
+  l.addEventListener('click', () => {
+    if (l.classList.contains('joue')) return;
+    l.classList.add('joue');
+    l.innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${l.dataset.id}?autoplay=1&music_info=0&description=0&rel=0" allow="autoplay; fullscreen" allowfullscreen title="Vidéo TikTok"></iframe>`;
   });
 });
 </script>
-<script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>
