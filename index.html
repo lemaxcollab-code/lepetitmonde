@@ -74,6 +74,21 @@
   .instructions { text-align: left; max-width: 580px; margin: 18px auto 0; font-weight: 600; line-height: 1.6; }
   footer { text-align: center; color: #3a2f1e; font-weight: 600; font-size: 13px; padding: 10px 0 40px; }
   footer details { max-width: 680px; margin: 8px auto 0; text-align: left; }
+  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+  .chiffre { background: #fff; border: 3px solid var(--encre); border-radius: 18px; padding: 14px; text-align: center; font-weight: 700; font-size: 14px; box-shadow: 0 4px 0 var(--encre); }
+  .chiffre b { display: block; font-size: 32px; font-weight: 900; color: var(--jaune); -webkit-text-stroke: 1.5px var(--encre); paint-order: stroke fill; text-shadow: 0 3px 0 var(--encre); margin-bottom: 4px; }
+  .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .video { background: #fff; border: 3px solid var(--encre); border-radius: 20px; padding: 14px; text-align: center; }
+  .video-titre { font-weight: 900; font-size: 18px; }
+  .stats { font-weight: 800; font-size: 15px; margin: 4px 0 6px; }
+  .video .tiktok-embed { margin: 0 auto !important; min-width: 0 !important; max-width: 340px !important; }
+  .note { font-size: 12px; font-weight: 600; text-align: center; margin: 12px 0 18px; opacity: .7; }
+  .reseaux-titre { margin: 0 0 12px; font-size: 21px; font-weight: 900; }
+  .reseaux { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .reseaux a { text-decoration: none; color: var(--encre); background: #fff; border: 3px solid var(--encre); border-radius: 16px; padding: 12px 10px; font-weight: 900; font-size: 14px; text-align: center; box-shadow: 0 4px 0 var(--encre); }
+  .reseaux a span { display: block; font-weight: 600; font-size: 12px; margin-top: 3px; }
+  .reseaux a:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--encre); }
+  @media (max-width: 820px) { .chiffres { grid-template-columns: 1fr 1fr; } .videos { grid-template-columns: 1fr; } .reseaux { grid-template-columns: 1fr 1fr; } }
   nav b { white-space: nowrap; }
   @media (max-width: 480px) { nav b { font-size: 16px; } nav img { width: 40px; height: 40px; } nav a.cta { font-size: 13px; padding: 7px 10px; } }
   @media (max-width: 820px) { .hero, .formules { grid-template-columns: 1fr; } .etapes { grid-template-columns: 1fr 1fr; } .grades { grid-template-columns: 1fr 1fr; } .vitrine { max-width: 420px; } .upgrade { grid-template-columns: 1fr; } }
@@ -108,6 +123,38 @@
       <div>
         <h2>Important : il te faut Claude Pro</h2>
         <p>Les deux formules nécessitent ton <b>propre abonnement Claude Pro</b> (environ <b>20 € par mois</b>, payé directement à Anthropic sur claude.ai, indépendant de mes tarifs). On travaille avec le modèle <b>Claude Opus 5.5</b>. Chaque participant utilise <b>son propre compte</b> avec sa propre adresse e-mail : je ne fournis aucun compte partagé.<br>Pour la voix, je recommande <b>ElevenLabs</b> (narrateur homme ou femme).</p>
+      </div>
+    </section>
+
+    <!-- 2 bis. PREUVES : RÉSULTATS ET RÉSEAUX -->
+    <section class="carte" id="resultats">
+      <h2>📈 Mes résultats</h2>
+      <div class="chiffres">
+        <div class="chiffre"><b>310,8K</b>vues sur ma meilleure vidéo</div>
+        <div class="chiffre"><b>+30K</b>abonnés sur mes 2 chaînes TikTok</div>
+        <div class="chiffre"><b>10K</b>abonnés passés très vite sur chaque chaîne</div>
+        <div class="chiffre"><b>2 300+</b>commentaires sur mes 2 meilleures vidéos</div>
+      </div>
+      <div class="videos">
+        <div class="video">
+          <div class="video-titre">🏆 Paumé-les-Bains – Jour 1</div>
+          <div class="stats">👁️ 310,8K vues · ❤️ 22,1K · 💬 1 231</div>
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@lepetitmonde.off/video/7705772863445306656" data-video-id="7705772863445306656"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@lepetitmonde.off/video/7705772863445306656">▶️ Voir la vidéo sur TikTok</a></section></blockquote>
+        </div>
+        <div class="video">
+          <div class="video-titre">🥈 Galèreland – Jour 1</div>
+          <div class="stats">👁️ 158,6K vues · ❤️ 11,4K · 💬 1 135</div>
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@galerland/video/7705747906350861601" data-video-id="7705747906350861601"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@galerland/video/7705747906350861601">▶️ Voir la vidéo sur TikTok</a></section></blockquote>
+        </div>
+      </div>
+      <p class="note">Chiffres relevés sur TikTok le 4 décembre 2026.</p>
+      <h3 class="reseaux-titre">🔗 Retrouve-moi partout</h3>
+      <div class="reseaux">
+        <a href="https://www.tiktok.com/@lepetitmonde.off" target="_blank" rel="noopener">🎵 TikTok · Le Petit Monde<span>@lepetitmonde.off · 18,8K</span></a>
+        <a href="https://www.tiktok.com/@galerland" target="_blank" rel="noopener">🎢 TikTok · Galèreland<span>@galerland · 11,6K</span></a>
+        <a href="https://www.instagram.com/le.petitmonde_off/" target="_blank" rel="noopener">📸 Instagram<span>@le.petitmonde_off</span></a>
+        <a href="https://www.youtube.com/channel/UCFKZnY9y4GjnrJUW1eksUTg" target="_blank" rel="noopener">▶️ YouTube<span>Le Petit Monde</span></a>
+        <a href="https://discord.gg/QXp54UBv8z" target="_blank" rel="noopener">💬 Discord<span>Le serveur de la formation</span></a>
       </div>
     </section>
 
@@ -254,5 +301,6 @@ Object.entries(OFFRES).forEach(([cle, o]) => {
   });
 });
 </script>
+<script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>
