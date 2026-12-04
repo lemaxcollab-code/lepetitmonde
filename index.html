@@ -89,6 +89,7 @@
   .reseaux a span { display: block; font-weight: 600; font-size: 12px; margin-top: 3px; }
   .reseaux a:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--encre); }
   @media (max-width: 820px) { .chiffres { grid-template-columns: 1fr 1fr; } .videos { grid-template-columns: 1fr; } .reseaux { grid-template-columns: 1fr 1fr; } }
+  .methode .etape { text-align: left; font-weight: 600; line-height: 1.45; } .methode .etape .n { display: grid; } .methode .etape b { font-weight: 900; font-size: 15px; }
   nav b { white-space: nowrap; }
   @media (max-width: 480px) { nav b { font-size: 16px; } nav img { width: 40px; height: 40px; } nav a.cta { font-size: 13px; padding: 7px 10px; } }
   @media (max-width: 820px) { .hero, .formules { grid-template-columns: 1fr; } .etapes { grid-template-columns: 1fr 1fr; } .grades { grid-template-columns: 1fr 1fr; } .vitrine { max-width: 420px; } .upgrade { grid-template-columns: 1fr; } }
@@ -156,6 +157,19 @@
         <a href="https://www.youtube.com/channel/UCFKZnY9y4GjnrJUW1eksUTg" target="_blank" rel="noopener">▶️ YouTube<span>Le Petit Monde</span></a>
         <a href="https://discord.gg/QXp54UBv8z" target="_blank" rel="noopener">💬 Discord<span>Le serveur de la formation</span></a>
       </div>
+    </section>
+
+    <!-- 2 ter. LA MÉTHODE EN CLAIR -->
+    <section class="carte" id="methode">
+      <h2>🧭 Comment on crée une vidéo, concrètement</h2>
+      <div class="etapes methode">
+        <div class="etape"><div class="n">1</div><br><b>Trouve ton histoire</b><br>Pas d'idée ? Demande à ChatGPT de t'en inventer une, en lui donnant tes envies (genre, ambiance, personnages…). Il te prépare ensuite un prompt prêt pour Claude.</div>
+        <div class="etape"><div class="n">2</div><br><b>Claude apprend le style</b><br>Tu envoies à Claude des vidéos d'exemple avec mon <b>prompt n°1</b> : il analyse leur style en profondeur (accroche, rythme, montage, personnages…).</div>
+        <div class="etape"><div class="n">3</div><br><b>Claude crée ta vidéo</b><br>Avec mon <b>prompt n°2</b>, tu lui donnes ton histoire : il écrit le script, propose les scènes et te donne les étapes à suivre.</div>
+        <div class="etape"><div class="n">4</div><br><b>La voix</b><br>Tu colles le texte de narration dans ElevenLabs et tu choisis une voix d'homme ou de femme.</div>
+        <div class="etape"><div class="n">5</div><br><b>Montage et publication</b><br>Scènes en vertical 9:16, voix, sous-titres… et c'est prêt pour TikTok et Reels.</div>
+      </div>
+      <p class="note" style="margin-bottom:0">Les prompts exacts et les explications détaillées sont dans le salon 📚・ressources du Discord, après validation de ton paiement.</p>
     </section>
 
     <!-- 3. FORMULES -->
@@ -231,7 +245,7 @@
       <details><summary>Je peux faire mon propre style ?</summary><p>Oui. Le premier prompt sert à récupérer un style à partir de vidéos, et le second crée une vidéo à partir de n'importe quelle histoire : horreur, humour, émotion, mystère…</p></details>
       <details><summary>Et la voix ?</summary><p>Je recommande ElevenLabs, qui permet de choisir un narrateur homme ou femme. Je t'explique comment faire.</p></details>
       <details><summary>Je vais faire des millions de vues ?</summary><p>Je te donne ma méthode, pas une garantie de vues. Le résultat dépend de tes histoires, de ta régularité et de l'algorithme.</p></details>
-      <details><summary>J'ai payé mais je n'ai pas encore mon grade.</summary><p>Envoie ta preuve dans le salon 🧾 preuves-de-paiement, ou écris-moi sur Discord : <b>lemax-tech</b>, avec ton numéro de commande.</p></details>
+      <details><summary>J'ai payé mais je n'ai pas encore mon grade.</summary><p>Envoie ta preuve dans le salon 🧾 preuves-de-paiement, ou écris-moi sur Discord (<b>lemax-tech</b>) ou par e-mail (<a href="mailto:lemax.collab@gmail.com">lemax.collab@gmail.com</a>) avec la capture de ton reçu PayPal.</p></details>
     </section>
   </main>
 
@@ -256,9 +270,9 @@
   </main>
 
   <footer>
-    © Le Petit Monde 🌍 · Contact Discord : lemax-tech
+    © Le Petit Monde 🌍 · Contact : Discord <b>lemax-tech</b> · e-mail <a href="mailto:lemax.collab@gmail.com">lemax.collab@gmail.com</a>
     <details><summary>Mentions légales</summary>
-      <p>Éditeur et vendeur : <span id="editeur">Léon Mortreux</span>. Contact : Discord lemax-tech.<br>
+      <p>Éditeur et vendeur : <span id="editeur">Léon Mortreux</span>. Contact : Discord lemax-tech · lemax.collab@gmail.com.<br>
       Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, États-Unis.<br>
       Paiement traité par PayPal. Aucune donnée bancaire ne transite par ce site.<br>
       Produits : contenu numérique et accompagnement en ligne, livrés sur Discord après vérification du paiement. Prix TTC : Découverte 5 €, Accompagnement 10 €, passage VIP 5 €.<br>
