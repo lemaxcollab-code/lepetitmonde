@@ -158,7 +158,7 @@
       <h2>⚡ Comment ça se passe après le paiement</h2>
       <div class="etapes">
         <div class="etape"><div class="n">1</div><br>Tu choisis ta formule et tu paies avec PayPal</div>
-        <div class="etape"><div class="n">2</div><br>La page « Merci » s'affiche avec ton n° de commande</div>
+        <div class="etape"><div class="n">2</div><br>Tu gardes la capture de ton reçu PayPal</div>
         <div class="etape"><div class="n">3</div><br>Tu rejoins le Discord : tu es 🏠 Habitant</div>
         <div class="etape"><div class="n">4</div><br>Tu envoies ta preuve dans 🧾 preuves-de-paiement</div>
         <div class="etape"><div class="n">5</div><br>Je vérifie et tu deviens 🎬 Créateur ou ⭐ VIP</div>
@@ -188,21 +188,21 @@
     </section>
   </main>
 
-  <!-- PAGE MERCI : affichée seulement quand PayPal confirme l'encaissement -->
+  <!-- APRÈS LE CLIC SUR "PAYER" : instructions pour envoyer la preuve -->
   <main id="merci" class="carte">
-    <div class="ok">✅</div>
-    <h1 class="titre">Merci pour votre paiement !</h1>
-    <p><b>PayPal a confirmé ton paiement : <span id="merci-formule">—</span>.</b><br>Garde bien ton numéro de commande :</p>
-    <div class="commande" id="num-commande">—</div>
+    <div class="ok">🧾</div>
+    <h1 class="titre">Dernière étape : ta preuve de paiement</h1>
+    <p><b>Tu as choisi : <span id="merci-formule">—</span>.</b><br>Le paiement s'est ouvert dans un nouvel onglet PayPal. Une fois payé :</p>
     <div><a class="btn discord" id="lien-discord" href="#" target="_blank" rel="noopener">💬 Rejoindre le Discord</a></div>
     <div class="instructions">
       <b>Pour débloquer ta formation :</b>
       <ol>
         <li>Rejoins le Discord avec le bouton ci-dessus (tu arrives en 🏠 Habitant).</li>
-        <li>Va dans le salon <b>🧾 preuves-de-paiement</b>.</li>
-        <li>Envoie une capture de cette page avec ton <b>numéro de commande</b> et ta <b>formule</b> bien visibles.</li>
-        <li>Dès que j'ai vérifié, tu passes <b id="merci-grade">Créateur</b> et tu accèdes à tout.</li>
+        <li>Va dans le salon <b>🧾・preuves-de-paiement</b>.</li>
+        <li>Envoie la <b>capture du reçu PayPal</b> (montant, date et ton nom visibles) et indique ta <b>formule</b>.</li>
+        <li>Dès que j'ai vérifié le paiement, tu passes <b id="merci-grade">Créateur</b> et tu accèdes à tout.</li>
       </ol>
+      Le paiement n'a pas fonctionné ? <a href="#formules" onclick="retourVente()">Revenir aux formules</a>.<br>
       ⚠️ N'oublie pas : il te faut ton propre abonnement <b>Claude Pro</b>.<br>
       Un problème ? Écris-moi sur Discord : <b>lemax-tech</b>.
     </div>
@@ -221,57 +221,38 @@
 </div>
 
 <script>
-// ====== RÉGLAGES : remplis ces lignes, rien d'autre à toucher ======
+// ====== RÉGLAGES ======
 const CONFIG = {
-  paypalClientId: "A_REMPLACER",                 // Client ID PayPal (compte professionnel, mode "Live")
-  discordInvite: "https://discord.gg/QXp54UBv8z", // lien d'invitation permanent
-  devise: "EUR"
+  paypalMe: "https://paypal.me/LemaxTech",        // ton lien PayPal.Me
+  discordInvite: "https://discord.gg/QXp54UBv8z" // lien d'invitation permanent
 };
 const OFFRES = {
-  decouverte: { prix: "5.00", nom: "Formule Découverte (5 €)", grade: "🎬 Créateur", zone: "#paypal-5" },
-  vip:        { prix: "10.00", nom: "Formule Accompagnement (10 €)", grade: "⭐ Créateur VIP", zone: "#paypal-10" },
-  upgrade:    { prix: "5.00", nom: "Passage VIP (+5 €)", grade: "⭐ Créateur VIP", zone: "#paypal-up" }
+  decouverte: { montant: "5EUR", label: "💳 Payer 5 € avec PayPal", nom: "Formule Découverte (5 €)", grade: "🎬 Créateur", zone: "paypal-5" },
+  vip:        { montant: "10EUR", label: "💳 Payer 10 € avec PayPal", nom: "Formule Accompagnement (10 €)", grade: "⭐ Créateur VIP", zone: "paypal-10" },
+  upgrade:    { montant: "5EUR", label: "⬆️ Payer +5 € (passage VIP)", nom: "Passage VIP (+5 €)", grade: "⭐ Créateur VIP", zone: "paypal-up" }
 };
-// ====================================================================
+// =======================
 
 const $ = id => document.getElementById(id);
 $('lien-discord').href = CONFIG.discordInvite;
 
-function afficherMerci(commande, cle) {
+function afficherMerci(cle) {
   const o = OFFRES[cle] || OFFRES.decouverte;
   $('vente').style.display = 'none'; $('merci').style.display = 'block';
-  $('num-commande').textContent = commande; $('merci-formule').textContent = o.nom; $('merci-grade').textContent = o.grade;
+  $('merci-formule').textContent = o.nom; $('merci-grade').textContent = o.grade;
   window.scrollTo(0, 0);
 }
-const deja = JSON.parse(localStorage.getItem('lpm-achat') || 'null'); if (deja) afficherMerci(deja.commande, deja.offre);
+function retourVente() { $('merci').style.display = 'none'; $('vente').style.display = 'block'; }
 
-if (!CONFIG.paypalClientId || CONFIG.paypalClientId === 'A_REMPLACER') {
-  $('pas-pret').hidden = false;
-} else {
-  const s = document.createElement('script');
-  s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(CONFIG.paypalClientId)}&currency=${CONFIG.devise}&intent=capture&disable-funding=paylater`;
-  s.onload = () => Object.entries(OFFRES).forEach(([cle, o]) => paypal.Buttons({
-    style: { shape: 'pill', color: cle === 'decouverte' ? 'gold' : 'blue', label: 'pay', height: 48 },
-    onInit: (data, actions) => { actions.disable(); $('accord').addEventListener('change', e => e.target.checked ? actions.enable() : actions.disable()); },
-    onClick: () => { if (!$('accord').checked) alert('Coche la case (Claude Pro et rétractation) juste sous les formules pour continuer.'); },
-    createOrder: (data, actions) => actions.order.create({
-      purchase_units: [{ description: 'Le Petit Monde – ' + o.nom, custom_id: cle, amount: { currency_code: CONFIG.devise, value: o.prix } }],
-      application_context: { shipping_preference: 'NO_SHIPPING', brand_name: 'Le Petit Monde' }
-    }),
-    onApprove: async (data, actions) => {
-      const r = await actions.order.capture();
-      const cap = r?.purchase_units?.[0]?.payments?.captures?.[0];
-      // "Merci" seulement si PayPal confirme que l'argent est encaissé.
-      if (r.status === 'COMPLETED' && cap && cap.status === 'COMPLETED') {
-        localStorage.setItem('lpm-achat', JSON.stringify({ commande: r.id, offre: cle })); afficherMerci(r.id, cle);
-      } else {
-        alert("PayPal n'a pas encore confirmé le paiement (statut : " + (cap?.status || r.status) + "). Si l'argent a été débité, écris-moi sur Discord : lemax-tech, avec le numéro de commande " + r.id + ".");
-      }
-    },
-    onError: () => alert("Le paiement n'a pas abouti et rien n'a été prélevé. Réessaie, ou écris-moi sur Discord : lemax-tech.")
-  }).render(o.zone));
-  document.head.appendChild(s);
-}
+Object.entries(OFFRES).forEach(([cle, o]) => {
+  const zone = $(o.zone);
+  zone.innerHTML = `<a class="btn ${cle === 'decouverte' ? '' : 'vip'}" style="width:100%;justify-content:center" href="${CONFIG.paypalMe}/${o.montant}" target="_blank" rel="noopener">${o.label}</a>
+    <div style="font-size:12px;font-weight:700;text-align:center;margin-top:8px">Sur PayPal, choisis <u>« Biens et services »</u>.</div>`;
+  zone.querySelector('a').addEventListener('click', e => {
+    if (!$('accord').checked) { e.preventDefault(); alert('Coche d\'abord la case juste sous les formules (Claude Pro et rétractation).'); $('accord').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    setTimeout(() => afficherMerci(cle), 300);
+  });
+});
 </script>
 </body>
 </html>
