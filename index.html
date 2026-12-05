@@ -94,7 +94,36 @@
   .erreur { color: #c0392b; font-weight: 700; font-size: 14px; min-height: 20px; }
   footer { border-top: 1px solid var(--ligne); color: var(--gris); font-size: 13px; font-weight: 600; padding: 24px 0 40px; text-align: center; }
   footer details { max-width: 640px; margin: 10px auto 0; text-align: left; }
+  /* ===== Touches de couleur ===== */
+  :root { --bleu: #3f86e0; --bleu-pale: #eaf3ff; --jaune-pale: #fff6d6; --violet-pale: #f3ecff; --vert: #22a06b; --vert-pale: #e6f7ee; --corail: #ff6b5b; --corail-pale: #ffecea; }
+  body { background: linear-gradient(180deg, #dcecff 0, #f3f8ff 380px, var(--fond) 900px); }
+  h1 mark { background: linear-gradient(transparent 55%, var(--jaune) 55%); }
+  .hero .vitrine img { box-shadow: 0 14px 30px rgba(40,70,120,.22); }
+  .hero .vitrine img:nth-child(1) { transform: rotate(-2deg); } .hero .vitrine img:nth-child(2) { transform: rotate(2deg) translateY(16px); }
+  .info { background: var(--jaune-pale); border-color: #f3dd8a; }
+  .chiffre { border-radius: 16px; padding: 16px; }
+  .chiffre:nth-child(1) { background: var(--jaune-pale); } .chiffre:nth-child(1) b { color: #c78a00; }
+  .chiffre:nth-child(2) { background: var(--bleu-pale); } .chiffre:nth-child(2) b { color: var(--bleu); }
+  .chiffre:nth-child(3) { background: var(--violet-pale); } .chiffre:nth-child(3) b { color: var(--vip); }
+  .chiffre:nth-child(4) { background: var(--vert-pale); } .chiffre:nth-child(4) b { color: var(--vert); }
+  .video { border-top: 5px solid var(--jaune); } .video + .video { border-top-color: var(--corail); }
+  .lecteur::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgba(0,0,0,.55)); }
+  .reseaux a:nth-child(1) { background: #fff0f5; } .reseaux a:nth-child(2) { background: var(--jaune-pale); }
+  .reseaux a:nth-child(3) { background: #fdeef7; } .reseaux a:nth-child(4) { background: var(--corail-pale); }
+  .reseaux a:nth-child(5) { background: #eceeff; }
+  #methode { background: var(--bleu-pale); border: 0; border-radius: 24px; padding: 40px 30px; margin: 10px 0; }
+  ol.liste li:nth-child(5n+1)::before { background: var(--jaune); } ol.liste li:nth-child(5n+2)::before { background: #9fd0ff; }
+  ol.liste li:nth-child(5n+3)::before { background: #c9b2ff; } ol.liste li:nth-child(5n+4)::before { background: #9be3bd; }
+  ol.liste li:nth-child(5n+5)::before { background: #ffb3a8; }
+  .formule { border-top: 6px solid var(--jaune); box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+  .formule.vip { border: 2px solid var(--vip); border-top: 6px solid var(--vip); background: linear-gradient(180deg, var(--violet-pale), #fff 45%); }
+  .formule.vip .prix { color: var(--vip); }
+  .avant-paiement { background: var(--jaune-pale); border-color: #f3dd8a; }
+  .grades span:nth-child(1) { background: var(--vert-pale); } .grades span:nth-child(2) { background: var(--jaune-pale); }
+  .grades span:nth-child(3) { background: var(--violet-pale); } .grades span:nth-child(4) { background: var(--corail-pale); }
+  .faq summary::marker { color: var(--bleu); }
   @media (max-width: 820px) {
+    #methode { padding: 30px 18px; }
     .hero, .formules, .videos, .script-zone { grid-template-columns: 1fr; }
     .chiffres { grid-template-columns: 1fr 1fr; }
     .vitrine { max-width: 380px; }
@@ -122,8 +151,8 @@
         <div class="info">⚠️ Il te faut ton propre abonnement <b>Claude Pro</b> (environ 20&nbsp;€/mois, payé à Anthropic, modèle <b>Claude Opus 5.5</b>). Chacun utilise son propre compte. Pour la voix, je recommande <b>ElevenLabs</b>.</div>
       </div>
       <div class="vitrine">
-        <img src="ex-enfant.jpg" alt="Extrait d'une de mes vidéos">
-        <img src="ex-pull.jpg" alt="Extrait d'une de mes vidéos">
+        <img src="hero-trio.jpg" alt="Extrait de la vidéo « Un mot par jour »">
+        <img src="hero-facteur.jpg" alt="Extrait de la vidéo « La lettre de demain »">
       </div>
     </section>
 
@@ -139,12 +168,12 @@
         <div class="video">
           <div class="video-titre">🏆 Paumé-les-Bains · Jour 1</div>
           <div class="stats">310,8K vues · 22,1K likes · 1 231 commentaires</div>
-          <button class="lecteur" data-id="7705772863445306656" data-compte="lepetitmonde.off" aria-label="Lancer la vidéo"><span>Clique pour lancer</span></button>
+          <button class="lecteur" data-id="7705772863445306656" data-compte="lepetitmonde.off" style="background-image:url('mini-paume.jpg')" aria-label="Lancer la vidéo"><span>Clique pour lancer</span></button>
         </div>
         <div class="video">
           <div class="video-titre">🥈 Galèreland · Jour 1</div>
           <div class="stats">158,6K vues · 11,4K likes · 1 135 commentaires</div>
-          <button class="lecteur" data-id="7705747906350861601" data-compte="galerland" aria-label="Lancer la vidéo"><span>Clique pour lancer</span></button>
+          <button class="lecteur" data-id="7705747906350861601" data-compte="galerland" style="background-image:url('mini-galere.jpg')" aria-label="Lancer la vidéo"><span>Clique pour lancer</span></button>
         </div>
       </div>
       <p class="note">Chiffres relevés sur TikTok le 4 décembre 2026.</p>
@@ -348,9 +377,6 @@ Object.entries(OFFRES).forEach(([cle, o]) => {
 
 // Vidéos : rien ne se lance tant qu'on ne clique pas
 document.querySelectorAll('.lecteur').forEach(l => {
-  const url = `https://www.tiktok.com/@${l.dataset.compte}/video/${l.dataset.id}`;
-  fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(url)).then(r => r.json())
-    .then(d => { if (d.thumbnail_url && !l.classList.contains('joue')) l.style.backgroundImage = `url("${d.thumbnail_url}")`; }).catch(() => {});
   l.addEventListener('click', () => {
     if (l.classList.contains('joue')) return;
     l.classList.add('joue');
