@@ -99,7 +99,10 @@
   body { background: linear-gradient(180deg, #dcecff 0, #f3f8ff 380px, var(--fond) 900px); }
   h1 mark { background: linear-gradient(transparent 55%, var(--jaune) 55%); }
   .hero .vitrine img { box-shadow: 0 14px 30px rgba(40,70,120,.22); }
-  .hero .vitrine img:nth-child(1) { transform: rotate(-2deg); } .hero .vitrine img:nth-child(2) { transform: rotate(2deg) translateY(16px); }
+  .vitrine figure { margin: 0; text-align: center; }
+  .vitrine figcaption { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .vitrine figure:nth-child(1) { transform: rotate(-2deg); } .vitrine figure:nth-child(2) { transform: rotate(2deg) translateY(16px); }
+  .script-exemple i { font-style: normal; color: var(--jaune); font-size: 12px; font-weight: 700; }
   .info { background: var(--jaune-pale); border-color: #f3dd8a; }
   .chiffre { border-radius: 16px; padding: 16px; }
   .chiffre:nth-child(1) { background: var(--jaune-pale); } .chiffre:nth-child(1) b { color: #c78a00; }
@@ -151,8 +154,8 @@
         <div class="info">⚠️ Il te faut ton propre abonnement <b>Claude Pro</b> (environ 20&nbsp;€/mois, payé à Anthropic, modèle <b>Claude Opus 5.5</b>). Chacun utilise son propre compte. Pour la voix, je recommande <b>ElevenLabs</b>.</div>
       </div>
       <div class="vitrine">
-        <img src="hero-trio.jpg" alt="Extrait de la vidéo « Un mot par jour »">
-        <img src="hero-facteur.jpg" alt="Extrait de la vidéo « La lettre de demain »">
+        <figure><img src="hero-miniature.jpg" alt="Miniature d'une vidéo en style 3D blocs"><figcaption>Style 3D blocs</figcaption></figure>
+        <figure><img src="mini-galere.jpg" alt="Image de la vidéo Galèreland en style dessin 2D"><figcaption>Style dessin 2D</figcaption></figure>
       </div>
     </section>
 
@@ -176,7 +179,7 @@
           <button class="lecteur" data-id="7705747906350861601" data-compte="galerland" style="background-image:url('mini-galere.jpg')" aria-label="Lancer la vidéo"><span>Clique pour lancer</span></button>
         </div>
       </div>
-      <p class="note">Chiffres relevés sur TikTok le 4 décembre 2026.</p>
+      <p class="note">Chiffres relevés sur TikTok le 4 décembre 2026. Ce sont mes résultats personnels&nbsp;: ils ne garantissent pas les tiens.</p>
       <h3>Retrouve-moi partout</h3>
       <div class="reseaux">
         <a href="https://www.tiktok.com/@lepetitmonde.off" target="_blank" rel="noopener">🎵 Le Petit Monde <small>18,8K</small></a>
@@ -207,8 +210,14 @@
           <li><b>Livré avec</b> · la liste des scènes et le texte prêt pour ElevenLabs.</li>
         </ul>
         <div class="script-exemple">
-          <small>EXEMPLE · le début d'un de mes scripts</small>
-          <p>«&nbsp;Dans cette ville, chaque matin, la maîtresse compte les enfants.<br>Et chaque matin… il y en a un de trop.<br>Il est toujours au dernier rang. Gris. La capuche baissée.<br>Personne ne l'a jamais vu arriver.<br>Sur le mur de l'école, il y a trois règles…&nbsp;»</p>
+          <small>EXEMPLE · le début d'un de mes scripts, prêt pour ElevenLabs</small>
+          <p><i>[playful]</i> Dans cette ville, chaque mensonge te fait grandir d'un centimètre.<br>
+          <i>[serious]</i> Et chaque vérité difficile te fait rapetisser.<br>
+          <i>[amused]</i> Alors les enfants sont petits. Les adultes, beaucoup moins.<br>
+          <i>[laughs]</i> Les vendeurs de voitures ne passent plus sous les ponts.<br>
+          <i>[sarcastic]</i> Le maire fait quarante mètres. Il parle aux nuages.<br>
+          <i>[proud]</i> Moi, c'est Lou. Un mètre dix. Je n'ai jamais menti…</p>
+          <p style="font-size:12px;font-style:normal;opacity:.7">Les mots entre crochets ne sont pas lus&nbsp;: ils donnent le ton à la voix.</p>
         </div>
       </div>
       <p class="note">Les prompts exacts sont dans le salon 📚・ressources du Discord, après validation de ton paiement.</p>
@@ -246,7 +255,7 @@
         <label>Ton adresse e-mail (celle de ton compte PayPal)
           <input class="champ" type="email" id="email" placeholder="toi@exemple.com" autocomplete="email">
         </label>
-        <label class="consent"><input type="checkbox" id="accord"> J'ai compris qu'il me faut mon propre abonnement Claude Pro. J'accepte de recevoir la formation tout de suite après le paiement et je renonce à mon droit de rétractation de 14 jours (contenu numérique).</label>
+        <label class="consent"><input type="checkbox" id="accord"> J'ai compris qu'il me faut mon propre abonnement Claude Pro. J'accepte de recevoir la formation tout de suite après le paiement et je renonce à mon droit de rétractation de 14 jours (contenu numérique). Je comprends que les vues et les abonnés ne sont pas garantis&nbsp;: ils dépendent de mon travail.</label>
       </div>
       <div class="upgrade"><span>Déjà en Découverte&nbsp;? Passe VIP pour seulement 5&nbsp;€ de plus.</span><span id="paypal-up"></span></div>
     </section>
@@ -268,7 +277,7 @@
       <details><summary>Pourquoi faut-il Claude Pro&nbsp;?</summary><p>Toute la méthode se fait avec Claude, sur ton propre compte. L'abonnement (environ 20&nbsp;€/mois) est payé directement à Anthropic et n'est pas compris dans mes tarifs. Vérifie le prix exact sur claude.ai.</p></details>
       <details><summary>Il faut savoir coder ou monter des vidéos&nbsp;?</summary><p>Non. Tu suis les étapes et tu envoies les prompts à Claude. Si tu bloques, on t'aide sur le Discord.</p></details>
       <details><summary>Je peux faire mon propre style&nbsp;?</summary><p>Oui. Horreur, humour, émotion, mystère&nbsp;: le prompt n°2 crée une vidéo à partir de n'importe quelle histoire.</p></details>
-      <details><summary>Je vais faire des millions de vues&nbsp;?</summary><p>Je te donne ma méthode, pas une garantie de vues. Le résultat dépend de tes histoires, de ta régularité et de l'algorithme.</p></details>
+      <details><summary>Je vais faire des millions de vues&nbsp;?</summary><p>Je te donne ma méthode, pas une garantie de vues. Le résultat dépend de tes histoires, de ta régularité et de l'algorithme. Si tes vidéos ne marchent pas comme tu veux, ce n'est pas la méthode qui est en cause&nbsp;: retravaille tes histoires, poste régulièrement et viens poser tes questions sur le Discord.</p></details>
       <details><summary>J'ai payé mais je n'ai pas encore mon grade.</summary><p>Envoie ta preuve dans 🧾&nbsp;preuves-de-paiement, ou écris-moi sur Discord (<b>lemax_tech</b>) ou à <a href="mailto:lemax.collab@gmail.com">lemax.collab@gmail.com</a>.</p></details>
     </section>
   </main>
@@ -316,6 +325,8 @@
       Paiement traité par PayPal. Aucune donnée bancaire ne transite par ce site. L'adresse e-mail saisie reste enregistrée uniquement dans ton navigateur.<br>
       Produits&nbsp;: contenu numérique et accompagnement en ligne, livrés sur Discord après vérification du paiement. Prix TTC&nbsp;: Découverte 5&nbsp;€, Accompagnement 10&nbsp;€, passage VIP 5&nbsp;€.<br>
       L'abonnement Claude Pro est un service tiers d'Anthropic, non vendu ni inclus ici.</p>
+      <p><b>Absence de garantie de résultats.</b> Les chiffres affichés sur ce site (vues, likes, abonnés) sont mes résultats personnels et ne constituent pas une promesse. Je vends une méthode et un accompagnement, pas un nombre de vues, d'abonnés ou de revenus. Les résultats de chacun dépendent de son travail, de ses histoires, de sa régularité, de la façon dont il applique la méthode et des algorithmes des plateformes (TikTok, Instagram, YouTube), que personne ne contrôle. Si tes vidéos ne font pas les statistiques espérées, cela ne peut pas m'être reproché et ne donne pas droit à un remboursement.<br>
+      Tu restes seul responsable des vidéos que tu publies et du respect des règles des plateformes et des droits d'auteur (musiques, voix, images). Ma responsabilité ne peut pas être engagée en cas de suspension de compte, de baisse de visibilité ou de changement des services tiers (Claude, ElevenLabs, TikTok…).</p>
     </details>
   </footer>
 </div>
